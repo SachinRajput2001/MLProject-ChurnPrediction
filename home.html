@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Churn Prediction</title>
+    <!-- Bootstrap 4 -->
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.3.1/css/bootstrap.min.css">
+    <!-- jQuery, Popper.js, Bootstrap JS -->
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.4.1/jquery.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.14.7/umd/popper.min.js"></script>
+    <script src="https://maxcdn.bootstrapcdn.com/bootstrap/4.3.1/js/bootstrap.min.js"></script>
+    <style>
+        body {
+            background: linear-gradient(120deg, #fdfcfb 0%, #e2d1c3 100%);
+            min-height: 100vh;
+        }
+        .container {
+            background: #fff;
+            border-radius: 12px;
+            padding: 40px 30px;
+            box-shadow: 0 4px 32px rgba(60, 66, 87, 0.12);
+            margin-top: 40px;
+        }
+        h2 {
+            color: #5a189a;
+            font-weight: 700;
+            margin-bottom: 28px;
+        }
+        .form-label {
+            font-weight: 500;
+            color: #6f42c1;
+            margin-bottom: 6px;
+        }
+        .form-group {
+            margin-bottom: 19px;
+        }
+        .form-control {
+            border-radius: 8px;
+            border: 1.5px solid #d0aed6;
+            background: #f8f0fc;
+        }
+        .btn-primary {
+            background: linear-gradient(90deg, #5a189a 65%, #9d4edd 100%);
+            border: none;
+            border-radius: 25px;
+            padding: 12px 32px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            transition: background 0.2s;
+        }
+        .btn-primary:hover {
+            background: linear-gradient(90deg, #9d4edd 70%, #7209b7 100%);
+            box-shadow: 0 2px 8px rgba(113, 37, 147, 0.12);
+        }
+        /* Output Textareas Styling */
+        .output-area textarea {
+            background-color: #e9ecef;
+            border-color: #a06cd5;
+            color: #333;
+            font-weight: 500;
+            margin-bottom: 14px;
+        }
+        /* Responsive */
+        @media (max-width: 768px) {
+            .container {
+                padding: 22px 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h2 class="text-center mb-4">Churn Prediction</h2>
+        <form action="http://localhost:5000/" method="POST">
+            <div class="row">
+                <div class="col-md-9">
+                    <!-- Input Groups -->
+                    <div class="form-row">
+                        <div class="form-group col-md-6">
+                            <label class="form-label" for="query1">Senior Citizen</label>
+                            <textarea class="form-control" rows="2" id="query1" name="query1" autofocus>{{query1}}</textarea>
+                        </div>
+                        <div class="form-group col-md-6">
+                            <label class="form-label" for="query2">Monthly Charges</label>
+                            <textarea class="form-control" rows="2" id="query2" name="query2" autofocus>{{query2}}</textarea>
+                        </div>
+                        <div class="form-group col-md-6">
+                            <label class="form-label" for="query3">Total Charges</label>
+                            <textarea class="form-control" rows="2" id="query3" name="query3" autofocus>{{query3}}</textarea>
+                        </div>
+                        <div class="form-group col-md-6">
+                            <label class="form-label" for="query4">Gender</label>
+                            <textarea class="form-control" rows="2" id="query4" name="query4" autofocus>{{query4}}</textarea>
+                        </div>
+                        <div class="form-group col-md-6">
+                            <label class="form-label" for="query5">Partner</label>
+                            <textarea class="form-control" rows="2" id="query5" name="query5" autofocus>{{query5}}</textarea>
+                        </div>
+                        <div class="form-group col-md-6">
+                            <label class="form-label" for="query6">Dependents</label>
+                            <textarea class="form-control" rows="2" id="query6" name="query6" autofocus>{{query6}}</textarea>
+                        </div>
+                        <div class="form-group col-md-6">
+                            <label class="form-label" for="query7">Phone Service</label>
+                            <textarea class="form-control" rows="2" id="query7" name="query7" autofocus>{{query7}}</textarea>
+                        </div>
+                        <div class="form-group col-md-6">
+                            <label class="form-label" for="query8">Multiple Lines</label>
+                            <textarea class="form-control" rows="2" id="query8" name="query8" autofocus>{{query8}}</textarea>
+                        </div>
+                        <div class="form-group col-md-6">
+                            <label class="form-label" for="query9">Internet Service</label>
+                            <textarea class="form-control" rows="2" id="query9" name="query9" autofocus>{{query9}}</textarea>
+                        </div>
+                        <div class="form-group col-md-6">
+                            <label class="form-label" for="query10">Online Security</label>
+                            <textarea class="form-control" rows="2" id="query10" name="query10" autofocus>{{query10}}</textarea>
+                        </div>
+                        <div class="form-group col-md-6">
+                            <label class="form-label" for="query11">Online Backup</label>
+                            <textarea class="form-control" rows="2" id="query11" name="query11" autofocus>{{query11}}</textarea>
+                        </div>
+                        <div class="form-group col-md-6">
+                            <label class="form-label" for="query12">Device Protection</label>
+                            <textarea class="form-control" rows="2" id="query12" name="query12" autofocus>{{query12}}</textarea>
+                        </div>
+                        <div class="form-group col-md-6">
+                            <label class="form-label" for="query13">Tech Support</label>
+                            <textarea class="form-control" rows="2" id="query13" name="query13" autofocus>{{query13}}</textarea>
+                        </div>
+                        <div class="form-group col-md-6">
+                            <label class="form-label" for="query14">Streaming TV</label>
+                            <textarea class="form-control" rows="2" id="query14" name="query14" autofocus>{{query14}}</textarea>
+                        </div>
+                        <div class="form-group col-md-6">
+                            <label class="form-label" for="query15">Streaming Movies</label>
+                            <textarea class="form-control" rows="2" id="query15" name="query15" autofocus>{{query15}}</textarea>
+                        </div>
+                        <div class="form-group col-md-6">
+                            <label class="form-label" for="query16">Contract</label>
+                            <textarea class="form-control" rows="2" id="query16" name="query16" autofocus>{{query16}}</textarea>
+                        </div>
+                        <div class="form-group col-md-6">
+                            <label class="form-label" for="query17">Paperless Billing</label>
+                            <textarea class="form-control" rows="2" id="query17" name="query17" autofocus>{{query17}}</textarea>
+                        </div>
+                        <div class="form-group col-md-6">
+                            <label class="form-label" for="query18">Payment Method</label>
+                            <textarea class="form-control" rows="2" id="query18" name="query18" autofocus>{{query18}}</textarea>
+                        </div>
+                        <div class="form-group col-md-6">
+                            <label class="form-label" for="query19">Tenure</label>
+                            <textarea class="form-control" rows="2" id="query19" name="query19" autofocus>{{query19}}</textarea>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-3 d-flex align-items-center justify-content-center">
+                    <button type="submit" class="btn btn-primary">SUBMIT</button>
+                </div>
+            </div>
+        </form>
+        <hr class="my-4">
+        <div class="row output-area">
+            <div class="col-md-9">
+                <textarea class="form-control" rows="2" id="output1" readonly>{{output1}}</textarea>
+                <textarea class="form-control" rows="2" id="output2" readonly>{{output2}}</textarea>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
